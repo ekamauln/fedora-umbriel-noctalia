@@ -39,9 +39,8 @@ module_run() {
   pkg_install_section "$PACKAGES_DIR/fedora-45.txt" graphics
   pkg_install_section "$PACKAGES_DIR/fedora-45.txt" fonts
 
-  if [[ " $GPU_VENDORS " == *" nvidia "* ]]; then
-    log_warn "GPU NVIDIA terdeteksi. Driver proprietary (RPM Fusion/akmod-nvidia) TIDAK dipasang otomatis."
-    log_warn "Umbriel (wlroots) berjalan dengan nouveau/nvk; untuk driver proprietary ikuti panduan RPM Fusion secara manual."
+  if [[ "$GPU_DRIVER" == nvidia ]]; then
+    log_info "GPU NVIDIA: driver proprietary dipasang di modul 10 (RPM Fusion akmod-nvidia)."
   fi
 
   log_info "Mengaktifkan layanan dasar"

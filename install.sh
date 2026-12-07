@@ -29,13 +29,16 @@ Pemakaian: ./install.sh [opsi]
       --with-optional  pasang juga packages/optional.txt (btop, ripgrep, mpv, …)
       --with-xwayland  aktifkan XWayland (xwayland-satellite); default: Wayland murni
       --no-upgrade     lewati 'dnf upgrade' penuh di awal
+      --gpu NAMA       auto (default) | amd | intel | nvidia
+      --with-steam     pasang Steam (RPM Fusion) + pustaka 32-bit; otomatis mengaktifkan XWayland
+      --allow-secureboot  lanjut meski Secure Boot aktif (modul NVIDIA harus kamu tanda tangani sendiri)
       --only LIST      hanya modul tertentu, mis. --only 3,4  atau  --only 6
       --skip LIST      lewati modul tertentu, mis. --skip 6
       --reboot         reboot otomatis setelah selesai
   -h, --help           bantuan ini
 
 Modul: 01 system · 02 repositories · 03 umbriel · 04 noctalia · 05 portal
-       06 sddm · 07 luciole · 08 terminal · 09 theming
+       06 sddm · 07 luciole · 08 terminal · 09 theming · 10 gpu
 Log  : ${LOG_FILE}
 USAGE
 }
@@ -47,6 +50,9 @@ while (( $# )); do
     --with-optional) WITH_OPTIONAL=1 ;;
     --with-xwayland) UMBRIEL_XWAYLAND=true ;;
     --no-upgrade) NO_UPGRADE=1 ;;
+    --gpu) GPU_CHOICE="${2:?--gpu butuh nilai}"; shift ;;
+    --with-steam) WITH_STEAM=1 ;;
+    --allow-secureboot) ALLOW_SECUREBOOT=1 ;;
     --only) ONLY="${2:?--only butuh nilai}"; shift ;;
     --skip) SKIP="${2:?--skip butuh nilai}"; shift ;;
     --reboot) REBOOT=1 ;;
@@ -55,6 +61,14 @@ while (( $# )); do
   esac
   shift
 done
+
+# Steam (client & Proton) memakai X11 → butuh XWayland.
+_apply_implied_flags() {
+  if (( WITH_STEAM )) && [[ "$UMBRIEL_XWAYLAND" != true ]]; then
+    UMBRIEL_XWAYLAND=true
+    log_info "--with-steam: XWayland diaktifkan otomatis (Steam butuh X11)."
+  fi
+}
 
 _in_list() { # <angka> <daftar,koma>
   local n="$1" item
@@ -84,6 +98,8 @@ main() {
   detect_system
   print_detected
   (( DRY_RUN )) && log_warn "MODE DRY-RUN — tidak ada perubahan yang ditulis."
+  gpu_preflight
+  _apply_implied_flags
   log_info "XWayland: $UMBRIEL_XWAYLAND   paket opsional: $( ((WITH_OPTIONAL)) && echo ya || echo tidak )"
 
   if (( ! DRY_RUN )); then
@@ -116,6 +132,7 @@ ${C_BOLD}${C_AMBER}Selesai.${C_RESET} Langkah berikutnya:
   3. Keybind: Mod+Shift+Escape membuka cheatsheet. Pengaturan Noctalia: Mod+Shift+S
   4. Backup config lama : ${BACKUP_ROOT}
   5. Verifikasi ulang   : ./scripts/verify.sh
+$( [[ "$GPU_DRIVER" == nvidia ]] && echo "  6. NVIDIA: setelah reboot jalankan  nvidia-smi  (harus menampilkan GPU-mu)" )
 DONE
   if (( REBOOT )) || confirm "Reboot sekarang?"; then sudo systemctl reboot; fi
 }

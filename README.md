@@ -22,7 +22,7 @@ Tema **MangaLofi** (calm · warm · lofi) diambil dari `DESIGN.md`: espresso `#1
 ./install.sh --dry-run    # lihat rencana tanpa mengubah apa pun
 ```
 
-Opsi: `--with-optional` (btop, ripgrep, mpv, …) · `--with-xwayland` · `--no-upgrade` · `--only 3,4` · `--skip 6`.
+Opsi: `--gpu auto|amd|intel|nvidia` · `--with-steam` · `--with-optional` (btop, ripgrep, mpv, …) · `--with-xwayland` · `--no-upgrade` · `--only 3,4` · `--skip 6` · `--allow-secureboot`.
 Aman dijalankan ulang (idempoten). Config yang sudah ada dan **berbeda** dibackup ke `~/.local/share/fedora-umbriel/backups/<waktu>/`. Log: `~/.local/state/fedora-umbriel/install.log`.
 
 Setelah itu: reboot → login SDDM → sesi **Umbriel** sudah terpilih.
@@ -40,7 +40,7 @@ Setelah itu: reboot → login SDDM → sesi **Umbriel** sudah terpilih.
 install.sh · uninstall.sh · update.sh
 scripts/   common · detect · packages · backup · verify
 modules/   01-system 02-repositories 03-umbriel 04-noctalia 05-portal
-           06-sddm 07-luciole 08-terminal 09-theming
+           06-sddm 07-luciole 08-terminal 09-theming 10-gpu
 configs/   umbriel noctalia sddm kitty fish starship  (+ luciole portal gtk system)
 packages/  fedora-45.txt (seksi; !nama = wajib) · optional.txt
 ```
@@ -78,6 +78,8 @@ Panel Noctalia (`noctalia msg …`) dan media/brightness tidak berubah.
 - **Wayland murni:** `general.xwayland = false` (tanpa xwayland-satellite). Aplikasi X11-only tidak akan jalan kecuali dipasang dengan `--with-xwayland`.
 - **Entri sesi SDDM:** dipakai dari paket Umbriel; bila tidak ada, modul 06 membuat `/usr/share/wayland-sessions/umbriel.desktop` (`Exec=start-umbriel`).
 - **Dual-monitor:** `umbriel outputs`, lalu isi `[output.<nama>]` di `~/.config/umbriel/config.toml` (contoh ada di file).
-- **NVIDIA:** driver proprietary tidak dipasang otomatis (butuh RPM Fusion).
+- **GPU:** `--gpu auto` (default) mendeteksi vendor dari sysfs. AMD/Intel memakai Mesa (tanpa paket tambahan). **NVIDIA** (`--gpu nvidia`, atau terdeteksi otomatis): RPM Fusion → `akmod-nvidia` + `xorg-x11-drv-nvidia-cuda` (hanya `nvidia-smi` & NVENC/NVDEC, **bukan** CUDA toolkit) + `libva-nvidia-driver`; modul dibangun untuk kernel terbaru dan diverifikasi dengan `modinfo` **sebelum** script selesai; kernel args `nvidia-drm.modeset=1` + blacklist nouveau. Bila build gagal, script berhenti dan meminta jangan reboot.
+- **Secure Boot + NVIDIA:** bila Secure Boot aktif, script berhenti di awal (modul tak bertanda tangan = layar hitam). Matikan Secure Boot, atau siapkan kunci MOK (rpmfusion.org/Howto/Secure Boot) lalu pakai `--allow-secureboot`.
+- **Steam (`--with-steam`):** dari RPM Fusion nonfree + pustaka 32-bit. Steam butuh X11, jadi **XWayland otomatis diaktifkan** (mengesampingkan mode Wayland murni).
 - **Font** JetBrains Mono & Plus Jakarta Sans: dari dnf bila ada, selain itu diunduh dari repo google/fonts ke `/usr/local/share/fonts` (agar terbaca greeter SDDM).
 - Konfigurasi Noctalia hanya berisi kunci terdokumentasi (`[theme]`, `[wallpaper]`); bar/dock/widget diatur lewat GUI (`Mod+Shift+S`).

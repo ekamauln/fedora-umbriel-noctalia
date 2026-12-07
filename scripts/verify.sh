@@ -108,6 +108,26 @@ verify_all() {
     else _v_warn "$svc belum di-enable"; fi
   done
 
+  log_step "Verifikasi — GPU"
+  [[ -n "${GPU_DRIVER:-}" ]] || { detect_system; resolve_gpu; }
+  case "$GPU_DRIVER" in
+    nvidia)
+      if have nvidia-smi && nvidia-smi -L >/dev/null 2>&1; then _v_pass "nvidia-smi: $(nvidia-smi -L | head -n1)"
+      else _v_fail "nvidia-smi gagal — modul belum dimuat (belum reboot?) atau build akmod gagal"; fi
+      if [[ "$(cat /sys/module/nvidia_drm/parameters/modeset 2>/dev/null)" == Y ]]; then _v_pass "nvidia-drm modeset aktif"
+      else _v_warn "nvidia-drm modeset tidak aktif (cek: grep nvidia-drm /proc/cmdline)"; fi
+      if lsmod 2>/dev/null | grep -q '^nouveau'; then _v_warn "nouveau masih termuat — seharusnya di-blacklist"; fi
+      if secure_boot_enabled; then _v_warn "Secure Boot aktif — pastikan modul NVIDIA bertanda tangan (modinfo -F sig_id nvidia)"; fi ;;
+    amd|intel)
+      if compgen -G "/sys/class/drm/card*/device/driver" >/dev/null; then _v_pass "driver kernel DRM ($GPU_DRIVER) terpasang"; fi ;;
+    *) _v_warn "GPU tidak dikenali" ;;
+  esac
+  if pkg_installed steam; then
+    _v_pass "Steam terpasang"
+    if grep -q '^xwayland *= *true' "$cfg/umbriel/config.toml" 2>/dev/null; then _v_pass "XWayland aktif (dibutuhkan Steam)"
+    else _v_fail "Steam terpasang tapi general.xwayland bukan true di config Umbriel"; fi
+  fi
+
   printf '\n%s  %d lulus · %d peringatan · %d gagal%s\n' "$C_BOLD" "$V_PASS" "$V_WARN" "$V_FAIL" "$C_RESET"
   (( V_FAIL == 0 ))
 }

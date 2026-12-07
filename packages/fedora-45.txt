@@ -101,3 +101,20 @@ qt6-qtdeclarative
 
 [xwayland]
 xwayland-satellite
+
+[nvidia]
+!akmod-nvidia
+!xorg-x11-drv-nvidia-cuda   # nvidia-smi + NVENC/NVDEC. BUKAN CUDA toolkit (nvcc dkk. tidak dipasang)
+libva-nvidia-driver
+
+[steam]
+!steam
+mesa-dri-drivers.i686
+mesa-vulkan-drivers.i686
+mesa-libGL.i686
+mesa-libEGL.i686
+vulkan-loader.i686
+
+[steam-nvidia]
+xorg-x11-drv-nvidia-libs.i686
+libva-nvidia-driver.i686

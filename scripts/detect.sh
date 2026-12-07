@@ -44,3 +44,54 @@ print_detected() {
   log_info "GPU     : $GPU_VENDORS"
   log_info "Mesin   : $vm, $kind, $fw"
 }
+
+# ── GPU: pilih driver (auto → dari hasil deteksi) ────────────────────────────
+resolve_gpu() {
+  case "$GPU_CHOICE" in
+    amd|intel|nvidia) GPU_DRIVER="$GPU_CHOICE" ;;
+    auto)
+      # Hybrid (mis. laptop AMD/Intel + NVIDIA): NVIDIA didahulukan karena butuh driver tambahan.
+      if   [[ " $GPU_VENDORS " == *" nvidia "* ]]; then GPU_DRIVER=nvidia
+      elif [[ " $GPU_VENDORS " == *" amd "*    ]]; then GPU_DRIVER=amd
+      elif [[ " $GPU_VENDORS " == *" intel "*  ]]; then GPU_DRIVER=intel
+      else GPU_DRIVER=none; fi ;;
+    *) die "Nilai --gpu tidak valid: '$GPU_CHOICE' (pilih: auto, amd, intel, nvidia)" ;;
+  esac
+}
+
+# Secure Boot aktif? (0 = aktif). Baca langsung dari efivars; fallback ke mokutil.
+secure_boot_enabled() {
+  local f
+  f="$(compgen -G '/sys/firmware/efi/efivars/SecureBoot-*' | head -n1 || true)"
+  if [[ -n "$f" ]]; then
+    [[ "$(od -An -t u1 -j4 -N1 "$f" 2>/dev/null | tr -d ' ')" == 1 ]]
+    return
+  fi
+  if have mokutil; then mokutil --sb-state 2>/dev/null | grep -qi 'enabled'; return; fi
+  return 1
+}
+
+# Dijalankan SEBELUM modul apa pun, supaya gagal cepat dan tidak meninggalkan layar hitam.
+gpu_preflight() {
+  resolve_gpu
+  log_info "Driver GPU: $GPU_DRIVER  (--gpu $GPU_CHOICE, terdeteksi: $GPU_VENDORS)"
+  if [[ "$GPU_DRIVER" == nvidia ]]; then
+    if [[ "$GPU_CHOICE" == nvidia && " $GPU_VENDORS " != *" nvidia "* ]]; then
+      log_warn "--gpu nvidia dipilih, tetapi tidak ada GPU NVIDIA terdeteksi di mesin ini."
+      confirm "Tetap pasang driver NVIDIA?" || die "Dibatalkan."
+    fi
+    if secure_boot_enabled; then
+      if (( ALLOW_SECUREBOOT )); then
+        log_warn "Secure Boot AKTIF. Modul NVIDIA harus ditandatangani & di-enroll lewat MOK, kalau tidak layar akan hitam."
+      else
+        die "Secure Boot AKTIF — driver NVIDIA (akmod) tidak akan dimuat tanpa modul bertanda tangan, hasilnya layar hitam.
+   Pilih salah satu:
+     1) Matikan Secure Boot di firmware UEFI, lalu jalankan ulang.
+     2) Siapkan penandatanganan modul (https://rpmfusion.org/Howto/Secure%20Boot):
+          sudo dnf install kmodtool akmods mokutil openssl
+          sudo kmodgenca -a && sudo mokutil --import /etc/pki/akmods/certs/public_key.der
+        reboot, enroll key di layar MOK, lalu jalankan ulang dengan --allow-secureboot."
+      fi
+    fi
+  fi
+}
