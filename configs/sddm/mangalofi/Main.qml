@@ -226,6 +226,29 @@ Rectangle {
         }
     }
 
+    // ── Kursor perangkat lunak ───────────────────────────────────────────────
+    // Greeter Weston sering tidak menampilkan cursor theme sistem. Kursor sistem
+    // disembunyikan dan diganti panah yang digambar sendiri (selalu terlihat).
+    HoverHandler { id: hover; cursorShape: Qt.BlankCursor }
+    Canvas {
+        id: swCursor
+        width: 24; height: 24
+        x: hover.point.position.x - 2
+        y: hover.point.position.y - 2
+        visible: hover.hovered
+        z: 1000
+        onPaint: {
+            var ctx = getContext("2d")
+            ctx.clearRect(0, 0, width, height)
+            ctx.beginPath()
+            ctx.moveTo(2, 2); ctx.lineTo(2, 18); ctx.lineTo(6.5, 14)
+            ctx.lineTo(10, 21); ctx.lineTo(13, 19.8); ctx.lineTo(9.6, 13)
+            ctx.lineTo(15.5, 13); ctx.closePath()
+            ctx.fillStyle = "#e28743"; ctx.fill()
+            ctx.lineWidth = 1.5; ctx.strokeStyle = "#121118"; ctx.lineJoin = "round"; ctx.stroke()
+        }
+    }
+
     function doLogin() {
         errorText.text = ""
         sddm.login(userInput.text, passInput.text, sessionBox.currentIndex)
