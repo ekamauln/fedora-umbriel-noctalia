@@ -31,6 +31,8 @@ ASSUME_YES="${ASSUME_YES:-0}"
 WITH_OPTIONAL="${WITH_OPTIONAL:-0}"
 NO_UPGRADE="${NO_UPGRADE:-0}"
 UMBRIEL_XWAYLAND="${UMBRIEL_XWAYLAND:-false}"
+CURSOR_THEME="${CURSOR_THEME:-Adwaita}"
+CURSOR_SIZE="${CURSOR_SIZE:-24}"
 
 # Aset tema
 WALLPAPER_NAME="mangalofi-night.png"
@@ -109,6 +111,8 @@ render_template() {
   sed -e "s|@HOME@|${HOME}|g" \
       -e "s|@USER@|${USER}|g" \
       -e "s|@XWAYLAND@|${UMBRIEL_XWAYLAND}|g" \
+      -e "s|@CURSOR_THEME@|${CURSOR_THEME}|g" \
+      -e "s|@CURSOR_SIZE@|${CURSOR_SIZE}|g" \
       -e "s|@CONFIG_HOME@|${CONFIG_HOME}|g" \
       -e "s|@DATA_DIR@|${DATA_DIR}|g" \
       "$1"
@@ -143,4 +147,30 @@ download_font() {
   fi
   rm -f "$tmp"
   return 1
+}
+
+# Cursor bertema amber (Bibata Modern Amber) di ~/.local/share/icons.
+# Mengatur CURSOR_THEME; jatuh ke Adwaita bila unduhan gagal. Idempoten.
+CURSOR_THEME_NAME="Bibata-Modern-Amber"
+CURSOR_THEME_URL="https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Modern-Amber.tar.xz"
+ensure_cursor_theme() {
+  local icons="$DATA_HOME/icons" tmp
+  if [[ -d "$icons/$CURSOR_THEME_NAME/cursors" || -d "/usr/share/icons/$CURSOR_THEME_NAME/cursors" ]]; then
+    CURSOR_THEME="$CURSOR_THEME_NAME"; return 0
+  fi
+  if (( DRY_RUN )); then
+    log_info "dry-run: unduh cursor $CURSOR_THEME_NAME → $icons"; CURSOR_THEME="$CURSOR_THEME_NAME"; return 0
+  fi
+  have tar || die "tar tidak ada."
+  log_info "Mengunduh cursor $CURSOR_THEME_NAME…"
+  tmp="$(mktemp)"
+  if curl -fsSL --retry 3 --max-time 120 -o "$tmp" "$CURSOR_THEME_URL" \
+     && mkdir -p "$icons" && tar -xJf "$tmp" -C "$icons" && [[ -d "$icons/$CURSOR_THEME_NAME/cursors" ]]; then
+    CURSOR_THEME="$CURSOR_THEME_NAME"
+    log_ok "cursor $CURSOR_THEME_NAME terpasang di ${icons/#$HOME/~}"
+  else
+    CURSOR_THEME="Adwaita"
+    log_warn "Gagal memasang cursor $CURSOR_THEME_NAME — memakai Adwaita (hitam)."
+  fi
+  rm -f "$tmp"
 }

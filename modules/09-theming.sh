@@ -30,6 +30,7 @@ module_run() {
   (( DRY_RUN )) || mkdir -p "$HOME/Pictures/Wallpapers"
   deploy_raw "$WALLPAPER_PATH" "$HOME/Pictures/Wallpapers/$WALLPAPER_NAME" 644
 
+  ensure_cursor_theme
   deploy_file "$CONFIGS_DIR/gtk/settings.ini" "$CONFIG_HOME/gtk-3.0/settings.ini"
   deploy_file "$CONFIGS_DIR/gtk/settings.ini" "$CONFIG_HOME/gtk-4.0/settings.ini"
 

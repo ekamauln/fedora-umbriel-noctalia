@@ -32,6 +32,10 @@ show_cheatsheet = false
 layout = "us"
 numlock_toggle = true
 
+[input.cursor]
+theme = "@CURSOR_THEME@"
+size = @CURSOR_SIZE@
+
 # ── Layout (scrolling = paling dekat dengan niri) ────────────────────────────
 [layout]
 mode = "scrolling"

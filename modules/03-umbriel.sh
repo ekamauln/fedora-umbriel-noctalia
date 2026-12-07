@@ -19,6 +19,8 @@ module_run() {
     log_info "Mode Wayland murni: XWayland dimatikan (general.xwayland = false). Aktifkan dengan --with-xwayland."
   fi
 
+  ensure_cursor_theme
+
   log_info "Menulis konfigurasi Umbriel → $CONFIG_HOME/umbriel/"
   deploy_file "$CONFIGS_DIR/umbriel/config.toml"   "$CONFIG_HOME/umbriel/config.toml"
   deploy_file "$CONFIGS_DIR/umbriel/keybinds.toml" "$CONFIG_HOME/umbriel/keybinds.toml"
