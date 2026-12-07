@@ -10,7 +10,6 @@
 !curl
 !python3            # dipakai untuk validasi TOML & membuat wallpaper
 !sudo
-!util-linux-user
 !fontconfig
 wget
 tar

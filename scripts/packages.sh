@@ -10,7 +10,9 @@
 [[ -n "${_FUN_PACKAGES_LOADED:-}" ]] && return 0
 _FUN_PACKAGES_LOADED=1
 
-pkg_installed() { rpm -q --quiet "$1" 2>/dev/null; }
+# Terpasang bila ada paket bernama itu ATAU paket lain yang menyediakannya
+# (mis. util-linux-user sudah digabung ke util-linux di Fedora 45).
+pkg_installed() { rpm -q --quiet "$1" 2>/dev/null || rpm -q --quiet --whatprovides "$1" 2>/dev/null; }
 
 _pkg_section_entries() {
   awk -v sec="$2" '
