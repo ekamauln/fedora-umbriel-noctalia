@@ -1,0 +1,50 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+palette = "mangalofi"
+add_newline = true
+command_timeout = 800
+
+format = """
+$username$hostname$directory$git_branch$git_status$python$rust$nodejs$cmd_duration
+$character"""
+
+[palettes.mangalofi]
+amber    = "#e28743"
+lavender = "#b39ddb"
+text     = "#f3f0f7"
+muted    = "#9e9ba8"
+sage     = "#a3b87a"
+honey    = "#e2b05b"
+rose     = "#e4726f"
+
+[character]
+success_symbol = "[❯](bold amber)"
+error_symbol   = "[❯](bold rose)"
+
+[directory]
+style = "bold lavender"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[git_branch]
+symbol = ""
+format = "[$symbol$branch]($style) "
+style = "amber"
+
+[git_status]
+style = "honey"
+
+[cmd_duration]
+min_time = 2000
+format = "[took $duration]($style) "
+style = "muted"
+
+[username]
+style_user = "sage"
+format = "[$user]($style)"
+show_always = false
+
+[hostname]
+ssh_only = true
+format = "[@$hostname]($style) "
+style = "sage"

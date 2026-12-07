@@ -1,0 +1,11 @@
+[SddmGreeterTheme]
+Name=MangaLofi
+Description=Calm, warm, lofi login screen
+Author=fedora-umbriel-noctalia
+Version=1.0
+Type=sddm-theme
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=mangalofi
+Theme-API=2.0
+QtVersion=6

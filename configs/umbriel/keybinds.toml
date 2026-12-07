@@ -1,0 +1,185 @@
+# =============================================================================
+# Umbriel — keybinds, dikonversi 1:1 dari keybinds.kdl (niri) milik Nuxx.
+# Tabel [keybinds] MENGGANTIKAN seluruh bind bawaan Umbriel, jadi hanya bind di
+# bawah ini yang aktif. Referensi aksi: https://docs.noctalia.dev/umbriel/actions/
+#
+# Catatan konversi (niri → Umbriel):
+#   • Mod+Ctrl+R  (reset-window-height)   → TIDAK ADA padanan, dikomentari di bawah
+#   • Mod+Ctrl+C  (center-visible-columns)→ TIDAK ADA padanan, dikomentari di bawah
+#   • Mod+Ctrl+F  (expand-column-to-available-width) → pendekatan: lebar kolom 100%
+#   • Mod+Period  (expel-window-from-column)         → pendekatan: consume-or-expel-right
+#   • hotkey-overlay-title dibuang; cheatsheet Umbriel (Mod+Shift+Escape) otomatis
+#     mendaftar semua bind.
+# =============================================================================
+
+[keybinds]
+
+# ─── Cheatsheet & emergency ──────────────────────────────────────────────────
+# niri: show-hotkey-overlay
+"Mod+Shift+Escape" = { action = "cheatsheet-toggle", repeat = false }
+# niri: toggle-keyboard-shortcuts-inhibit (allow-inhibiting=false)
+# Pakai ini saat aplikasi fullscreen/VM menelan shortcut.
+"Mod+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+
+# ─── Aplikasi ────────────────────────────────────────────────────────────────
+"Mod+Return" = { action = "spawn kitty", repeat = false }
+# `brave` = wrapper /usr/local/bin/brave (flag Wayland + portal file picker)
+"Mod+B"      = { action = "spawn brave", repeat = false }
+"Mod+E"      = { action = "spawn luciole", repeat = false }
+# Editor teks (belum ditentukan di niri juga):
+# "Mod+Shift+E" = "spawn zed"
+
+# ─── Noctalia ────────────────────────────────────────────────────────────────
+"Mod+Shift+Return" = { action = "spawn noctalia msg panel-toggle wallpaper", repeat = false }
+"Mod+S"            = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
+"Mod+Shift+S"      = { action = "spawn noctalia msg settings-toggle", repeat = false }
+"Mod+Ctrl+Return"  = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+Alt+L"        = { action = "spawn noctalia msg session lock", repeat = false }
+"Mod+Shift+Q"      = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+
+# Opsional (tidak ada di niri-mu; hilangkan # untuk mengaktifkan):
+# "Mod"         = "spawn noctalia msg panel-toggle launcher"   # tekan Super saja
+# "Mod+V"       = "spawn noctalia msg panel-toggle clipboard"
+# "Mod+Shift+A" = "spawn noctalia msg screenshot-annotate"
+
+# ─── Media ───────────────────────────────────────────────────────────────────
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up",   allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute"        = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute"     = { action = "spawn noctalia msg mic-mute",    allow_when_locked = true, repeat = false }
+"XF86AudioNext"        = { action = "spawn noctalia msg media next",     allow_when_locked = true, repeat = false }
+"XF86AudioPrev"        = { action = "spawn noctalia msg media previous", allow_when_locked = true, repeat = false }
+# niri-mu: `media play` (hanya melanjutkan). `media toggle` = play/pause bergantian.
+"XF86AudioPlay"        = { action = "spawn noctalia msg media play",  allow_when_locked = true, repeat = false }
+# niri-mu: `media stop` (player disembunyikan dari widget). Ganti ke `media pause` bila ingin sekadar jeda.
+"XF86AudioPause"       = { action = "spawn noctalia msg media stop",  allow_when_locked = true, repeat = false }
+
+# ─── Kecerahan ───────────────────────────────────────────────────────────────
+"XF86MonBrightnessUp"   = { action = "spawn noctalia msg brightness-up",   allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+# ─── Jendela: tutup, fokus, geser ────────────────────────────────────────────
+"Mod+Q" = { action = "window-close", repeat = false }
+
+# Fokus (panah = lompat antar-monitor di tepi, seperti niri `focus-column-or-monitor-*`)
+"Mod+Left"  = "window-focus-or-output-left"
+"Mod+Right" = "window-focus-or-output-right"
+"Mod+H"     = "window-focus-left"
+"Mod+L"     = "window-focus-right"
+"Mod+Up"    = "window-focus-up"
+"Mod+K"     = "window-focus-up"
+"Mod+Down"  = "window-focus-down"
+"Mod+J"     = "window-focus-down"
+
+# Geser kolom / jendela
+"Mod+Ctrl+Left"  = "column-move-left"
+"Mod+Ctrl+H"     = "column-move-left"
+"Mod+Ctrl+Right" = "column-move-right"
+"Mod+Ctrl+L"     = "column-move-right"
+"Mod+Ctrl+Up"    = "window-move-up"
+"Mod+Ctrl+K"     = "window-move-up"
+"Mod+Ctrl+Down"  = "window-move-down"
+"Mod+Ctrl+J"     = "window-move-down"
+
+"Mod+Home"      = "column-focus-first"
+"Mod+End"       = "column-focus-last"
+"Mod+Ctrl+Home" = "column-move-to-first"
+"Mod+Ctrl+End"  = "column-move-to-last"
+
+# Monitor
+"Mod+Shift+Left"  = "output-focus-left"
+"Mod+Shift+Right" = "output-focus-right"
+"Mod+Shift+Up"    = "output-focus-up"
+"Mod+Shift+Down"  = "output-focus-down"
+
+"Mod+Shift+Ctrl+Left"  = "column-move-to-output-left"
+"Mod+Shift+Ctrl+Right" = "column-move-to-output-right"
+"Mod+Shift+Ctrl+Up"    = "column-move-to-output-up"
+"Mod+Shift+Ctrl+Down"  = "column-move-to-output-down"
+
+# niri: switch-focus-between-floating-and-tiling
+"Mod+Shift+V" = "window-focus-switch-floating"
+
+# Gabung / pisah kolom
+"Mod+BracketLeft"  = "window-consume-or-expel-left"
+"Mod+BracketRight" = "window-consume-or-expel-right"
+# niri: consume-window-into-column  → tarik jendela kolom kanan ke kolom ini
+"Mod+Comma"  = "window-consume-from-right"
+# niri: expel-window-from-column    → pendekatan (lihat catatan di atas)
+"Mod+Period" = "window-consume-or-expel-right"
+
+# Ukuran preset
+"Mod+R"          = "window-cycle-primary-extent"
+"Mod+Shift+R"    = "window-cycle-primary-extent-back"
+"Mod+Ctrl+Shift+R" = "window-cycle-secondary-extent"
+# Mod+Ctrl+R (reset-window-height): belum ada padanan di Umbriel.
+# Mod+Ctrl+C (center-visible-columns): belum ada padanan di Umbriel.
+
+# ─── Workspace ───────────────────────────────────────────────────────────────
+# Wheel — niri: focus-workspace-down/up (cooldown 150 ms)
+"Mod+WheelDown"      = { action = "workspace-next",     cooldown_ms = 150 }
+"Mod+WheelUp"        = { action = "workspace-previous", cooldown_ms = 150 }
+"Mod+Ctrl+WheelDown" = { action = "column-move-to-workspace-next",     cooldown_ms = 150 }
+"Mod+Ctrl+WheelUp"   = { action = "column-move-to-workspace-previous", cooldown_ms = 150 }
+
+"Mod+WheelRight"      = "window-focus-right"
+"Mod+WheelLeft"       = "window-focus-left"
+"Mod+Ctrl+WheelRight" = "column-move-right"
+"Mod+Ctrl+WheelLeft"  = "column-move-left"
+
+"Mod+Shift+WheelDown"      = "window-focus-right"
+"Mod+Shift+WheelUp"        = "window-focus-left"
+"Mod+Ctrl+Shift+WheelDown" = "column-move-right"
+"Mod+Ctrl+Shift+WheelUp"   = "column-move-left"
+
+# Pindah workspace 1-9, dan kirim kolom (Mod+Ctrl+N — sama seperti niri-mu)
+"Mod+1" = "workspace-switch 1"
+"Mod+2" = "workspace-switch 2"
+"Mod+3" = "workspace-switch 3"
+"Mod+4" = "workspace-switch 4"
+"Mod+5" = "workspace-switch 5"
+"Mod+6" = "workspace-switch 6"
+"Mod+7" = "workspace-switch 7"
+"Mod+8" = "workspace-switch 8"
+"Mod+9" = "workspace-switch 9"
+
+"Mod+Ctrl+1" = "column-move-to-workspace 1"
+"Mod+Ctrl+2" = "column-move-to-workspace 2"
+"Mod+Ctrl+3" = "column-move-to-workspace 3"
+"Mod+Ctrl+4" = "column-move-to-workspace 4"
+"Mod+Ctrl+5" = "column-move-to-workspace 5"
+"Mod+Ctrl+6" = "column-move-to-workspace 6"
+"Mod+Ctrl+7" = "column-move-to-workspace 7"
+"Mod+Ctrl+8" = "column-move-to-workspace 8"
+"Mod+Ctrl+9" = "column-move-to-workspace 9"
+
+"Mod+Tab" = { action = "workspace-focus-last", repeat = false }
+
+# ─── Kontrol layout ──────────────────────────────────────────────────────────
+# niri: expand-column-to-available-width → pendekatan: lebar kolom penuh
+"Mod+Ctrl+F" = "window-set-primary-extent 1.0"
+"Mod+C"      = "column-center"
+"Mod+Minus"  = "window-modify-primary-extent -0.1"
+"Mod+Equal"  = "window-modify-primary-extent +0.1"
+"Mod+Shift+Minus" = "window-modify-secondary-extent -0.1"
+"Mod+Shift+Equal" = "window-modify-secondary-extent +0.1"
+
+# ─── Mode jendela ────────────────────────────────────────────────────────────
+"Mod+T"       = { action = "window-toggle-floating", repeat = false }
+"Mod+F"       = { action = "window-toggle-maximize", repeat = false }          # niri: maximize-column
+"Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+W"       = { action = "column-toggle-tabbed", repeat = false }
+"Mod+M"       = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Mod+O"       = { action = "overview-toggle", repeat = false }
+
+# ─── Screenshot (Noctalia) ───────────────────────────────────────────────────
+# niri: screenshot / screenshot-screen / screenshot-window
+"Ctrl+Shift+1" = { action = "spawn noctalia msg screenshot-region",     repeat = false }
+"Ctrl+Shift+2" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Ctrl+Shift+3" = { action = "spawn noctalia msg screenshot-window",     repeat = false }
+
+# ─── Daya / sesi ─────────────────────────────────────────────────────────────
+# niri: quit (Umbriel meminta konfirmasi dulu)
+"Ctrl+Alt+Delete" = { action = "session-quit", repeat = false }
+# niri: power-off-monitors
+"Mod+Shift+P" = { action = "dpms-off", repeat = false }

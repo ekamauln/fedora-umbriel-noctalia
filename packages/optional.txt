@@ -1,0 +1,25 @@
+# =============================================================================
+# packages/optional.txt — dipasang hanya dengan: ./install.sh --with-optional
+# Semua opsional: yang tidak tersedia hanya dilewati dengan peringatan.
+# =============================================================================
+
+[cli]
+btop
+fastfetch
+ripgrep
+fd-find
+eza
+fzf
+zoxide
+neovim
+tree
+
+[media]
+mpv
+imv
+playerctl
+pavucontrol
+
+[system]
+brightnessctl
+fwupd

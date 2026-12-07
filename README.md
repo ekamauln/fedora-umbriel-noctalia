@@ -1,0 +1,83 @@
+# fedora-umbriel-noctalia
+
+Installer satu-perintah untuk mengubah **Fedora Everything 45 (minimal)** menjadi desktop Wayland siap pakai:
+
+| Komponen | Peran | Sumber paket |
+|---|---|---|
+| **Umbriel** | compositor (layout scrolling ala niri) | Terra `umbriel-nightly` |
+| **Noctalia v5** | shell: bar, launcher, panel, lock, OSD, screenshot | repo Fedora `noctalia` |
+| **Luciole** | file manager + file picker portal | Terra `luciole-nightly` |
+| **SDDM** | login manager, greeter Wayland, tema **MangaLofi** | Fedora |
+| kitty · fish · starship | terminal, shell, prompt | Fedora |
+| **Brave** | browser, wrapper Wayland murni | repo Brave |
+
+Tema **MangaLofi** (calm · warm · lofi) diambil dari `DESIGN.md`: espresso `#121118`, amber `#e28743`, lavender `#b39ddb`, Plus Jakarta Sans + JetBrains Mono.
+
+## Pakai
+
+```bash
+# sebagai USER BIASA (punya sudo), bukan root
+./install.sh              # interaktif
+./install.sh --yes --reboot
+./install.sh --dry-run    # lihat rencana tanpa mengubah apa pun
+```
+
+Opsi: `--with-optional` (btop, ripgrep, mpv, …) · `--with-xwayland` · `--no-upgrade` · `--only 3,4` · `--skip 6`.
+Aman dijalankan ulang (idempoten). Config yang sudah ada dan **berbeda** dibackup ke `~/.local/share/fedora-umbriel/backups/<waktu>/`. Log: `~/.local/state/fedora-umbriel/install.log`.
+
+Setelah itu: reboot → login SDDM → sesi **Umbriel** sudah terpilih.
+
+| Perintah | Fungsi |
+|---|---|
+| `./scripts/verify.sh` | cek program, sesi, sintaks TOML, portal, font, layanan |
+| `./update.sh` | upgrade paket inti (Terra nightly) + `umbriel config validate` |
+| `./update.sh --redeploy` | + tulis ulang config dari repo ini |
+| `./uninstall.sh` | pulihkan config awal (`--packages`, `--disable-sddm` opsional) |
+
+## Struktur
+
+```
+install.sh · uninstall.sh · update.sh
+scripts/   common · detect · packages · backup · verify
+modules/   01-system 02-repositories 03-umbriel 04-noctalia 05-portal
+           06-sddm 07-luciole 08-terminal 09-theming
+configs/   umbriel noctalia sddm kitty fish starship  (+ luciole portal gtk system)
+packages/  fedora-45.txt (seksi; !nama = wajib) · optional.txt
+```
+
+## Keybind niri → Umbriel
+
+Semua bind dari `keybinds.kdl` dipertahankan (chord sama). Sumber: `configs/umbriel/keybinds.toml`.
+
+| niri | Umbriel |
+|---|---|
+| `focus-column-or-monitor-left/right` | `window-focus-or-output-left/right` |
+| `focus-column-left/right` · `focus-window-up/down` | `window-focus-left/right` · `window-focus-up/down` |
+| `move-column-*` · `move-window-up/down` | `column-move-*` · `window-move-up/down` |
+| `focus-monitor-*` · `move-column-to-monitor-*` | `output-focus-*` · `column-move-to-output-*` |
+| `focus-workspace N` · `move-column-to-workspace N` | `workspace-switch N` · `column-move-to-workspace N` |
+| `focus-workspace-down/up` (wheel) | `workspace-next/previous` + `cooldown_ms = 150` |
+| `focus-workspace-previous` | `workspace-focus-last` |
+| `switch-preset-column-width` | `window-cycle-primary-extent` |
+| `set-column-width "±10%"` · `set-window-height` | `window-modify-primary/secondary-extent ±0.1` |
+| `maximize-column` · `fullscreen-window` · `maximize-window-to-edges` | `window-toggle-maximize` · `-fullscreen` · `-maximize-to-edges` |
+| `toggle-column-tabbed-display` · `toggle-window-floating` | `column-toggle-tabbed` · `window-toggle-floating` |
+| `toggle-overview` · `quit` · `power-off-monitors` | `overview-toggle` · `session-quit` · `dpms-off` |
+| `show-hotkey-overlay` | `cheatsheet-toggle` |
+| `toggle-keyboard-shortcuts-inhibit` | `shortcuts-inhibit-toggle` (`allow_when_inhibited`) |
+| `screenshot` / `-screen` / `-window` | `noctalia msg screenshot-region` / `-fullscreen` / `-window` |
+
+**Pendekatan (tidak persis sama):** `Mod+Ctrl+F` (expand-column-to-available-width → lebar kolom 100%), `Mod+Period` (expel-window-from-column → `window-consume-or-expel-right`).
+**Tanpa padanan di Umbriel:** `Mod+Ctrl+R` (reset-window-height) dan `Mod+Ctrl+C` (center-visible-columns) — dikomentari di file.
+Panel Noctalia (`noctalia msg …`) dan media/brightness tidak berubah.
+
+## Catatan penting
+
+- **Umbriel & Luciole dari Terra berstatus nightly.** Skema config bisa berubah antar-build; `update.sh` dan `verify.sh` menjalankan `umbriel config validate` untuk mendeteksinya.
+- **Nama paket portal Umbriel** di Terra belum bisa saya pastikan. Modul 03 mencoba `xdg-desktop-portal-umbriel-nightly`, `…-umbriel`, `…-umbriel-git`. Bila tidak ada, screen share portal belum jalan dan `verify.sh` memberi peringatan; cek `dnf search umbriel`.
+- **Wayland murni:** `general.xwayland = false` (tanpa xwayland-satellite). Aplikasi X11-only tidak akan jalan kecuali dipasang dengan `--with-xwayland`.
+- **Entri sesi SDDM:** dipakai dari paket Umbriel; bila tidak ada, modul 06 membuat `/usr/share/wayland-sessions/umbriel.desktop` (`Exec=start-umbriel`).
+- **Dual-monitor:** `umbriel outputs`, lalu isi `[output.<nama>]` di `~/.config/umbriel/config.toml` (contoh ada di file).
+- **NVIDIA:** driver proprietary tidak dipasang otomatis (butuh RPM Fusion).
+- **Font** JetBrains Mono & Plus Jakarta Sans: dari dnf bila ada, selain itu diunduh dari repo google/fonts ke `/usr/local/share/fonts` (agar terbaca greeter SDDM).
+- Konfigurasi Noctalia hanya berisi kunci terdokumentasi (`[theme]`, `[wallpaper]`); bar/dock/widget diatur lewat GUI (`Mod+Shift+S`).

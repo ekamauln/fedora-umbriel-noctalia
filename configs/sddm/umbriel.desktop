@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Umbriel
+Comment=Umbriel Wayland compositor with Noctalia shell
+Exec=start-umbriel
+TryExec=start-umbriel
+Type=Application
+DesktopNames=Umbriel

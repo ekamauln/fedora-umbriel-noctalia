@@ -1,0 +1,91 @@
+# =============================================================================
+# Umbriel — konfigurasi utama · tema MangaLofi (calm · warm · lofi)
+# Docs: https://docs.noctalia.dev/umbriel/
+# Cek sintaks: umbriel config validate   (perubahan dimuat otomatis saat disimpan)
+# =============================================================================
+
+[include]
+files = ["keybinds.toml", "rules.toml"]
+
+[general]
+autostart = ["noctalia"]
+# Wayland murni: XWayland (xwayland-satellite) mati. Pasang ulang dengan: ./install.sh --with-xwayland
+xwayland = @XWAYLAND@
+# Cheatsheet keybind: Mod+Shift+Escape (tidak muncul otomatis tiap login)
+show_cheatsheet = false
+
+# ── Monitor ──────────────────────────────────────────────────────────────────
+# Satu monitor jalan otomatis. Untuk dual-monitor jalankan `umbriel outputs`,
+# lalu salin nama connector-nya ke sini, contoh:
+#
+# [output.DP-1]
+# mode = "2560x1440@144"
+# position = [0, 0]
+# scale = 1.0
+#
+# [output.HDMI-A-1]
+# mode = "1920x1080@60"
+# position = [2560, 0]
+
+# ── Input ────────────────────────────────────────────────────────────────────
+[input.keyboard]
+layout = "us"
+numlock_toggle = true
+
+# ── Layout (scrolling = paling dekat dengan niri) ────────────────────────────
+[layout]
+mode = "scrolling"
+gap = 10
+extent_presets = [0.333, 0.5, 0.667]
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+
+# ── Tampilan: MangaLofi ──────────────────────────────────────────────────────
+[appearance]
+prefer_no_csd = true
+border_width = 2
+corner_radius = 14
+
+[appearance.blur]
+enabled = true
+passes = 2
+radius = 6
+noise = 0.02
+brightness = 0.85
+contrast = 0.95
+saturation = 1.05
+
+[appearance.shadow]
+enabled = true
+softness = 24
+offset_x = 0
+offset_y = 8
+
+[colors]
+background       = "#1A1724FF"
+text_primary     = "#F3F0F7FF"
+text_muted       = "#9E9BA8FF"
+accent_primary   = "#E28743FF"
+accent_secondary = "#B39DDBFF"
+warning          = "#E2B05BFF"
+error            = "#E4726FFF"
+insert_hint      = "#E2874380"
+backdrop         = "#121118FF"
+shadow           = "#0000008C"
+
+[colors.border]
+focused   = "#E28743FF"
+unfocused = "#2D283EFF"
+outer     = "#121118FF"
+
+[colors.overview]
+background_tint      = "#12111899"
+workspace_background = "#1A172466"
+badge                = "#E28743FF"
+
+# Pojok kiri-atas → overview (sama seperti niri)
+[hot_corners.top_left]
+enabled = true
+delay_ms = 500
+action = "overview-open"

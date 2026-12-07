@@ -1,0 +1,16 @@
+# =============================================================================
+# Noctalia v5 — basis deklaratif (tema MangaLofi)
+# Perubahan dari GUI (Mod+Shift+S) disimpan di settings.toml yang dimuat terakhir
+# dan menimpa nilai di sini. Docs: https://docs.noctalia.dev/noctalia/
+# =============================================================================
+
+[theme]
+mode = "dark"
+source = "custom"
+custom_palette = "MangaLofi"     # ~/.config/noctalia/palettes/MangaLofi.json
+
+[wallpaper]
+directory = "@HOME@/Pictures/Wallpapers"
+
+[wallpaper.default]
+path = "@HOME@/Pictures/Wallpapers/mangalofi-night.png"

@@ -1,0 +1,5 @@
+# Luciole — basis deklaratif. Perubahan dari Settings disimpan di settings.toml
+# dan menimpa nilai ini. Warna otomatis mengikuti palet Noctalia (MangaLofi).
+[browser]
+view_mode = "grid"
+show_hidden = false
