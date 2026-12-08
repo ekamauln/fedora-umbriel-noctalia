@@ -67,7 +67,7 @@ secure_boot_enabled() {
     [[ "$(od -An -t u1 -j4 -N1 "$f" 2>/dev/null | tr -d ' ')" == 1 ]]
     return
   fi
-  if have mokutil; then mokutil --sb-state 2>/dev/null | grep -qi 'enabled'; return; fi
+  if have mokutil; then local sb; sb="$(mokutil --sb-state 2>/dev/null || true)"; [[ "$sb" == *"SecureBoot enabled"* ]]; return; fi
   return 1
 }
 

@@ -125,6 +125,13 @@ render_template() {
 # ── Utilitas kecil ───────────────────────────────────────────────────────────
 have() { command -v "$1" >/dev/null 2>&1; }
 
+# Font terpasang? (tanpa `fc-list | grep -q`: grep -q menutup pipa lebih dulu, fc-list
+# kena SIGPIPE, dan di bawah `set -o pipefail` hasilnya salah → selalu "tidak ada")
+font_installed() {
+  local out; out="$(fc-list 2>/dev/null || true)"
+  [[ "${out,,}" == *"${1,,}"* ]]
+}
+
 # Pastikan wallpaper bawaan tema ada (dibuat sekali dengan python3, tanpa dependensi)
 ensure_wallpaper() {
   local out="$DATA_DIR/wallpaper/$WALLPAPER_NAME"

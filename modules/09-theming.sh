@@ -5,7 +5,7 @@ MODULE_DESC="Tema MangaLofi (font, wallpaper, GTK)"
 GF_RAW="https://github.com/google/fonts/raw/main/ofl"
 
 _ensure_font() { # <pola fc-list> <url> <tujuan>
-  if fc-list 2>/dev/null | grep -qi "$1"; then log_skip "font '$1' sudah ada"; return 0; fi
+  if font_installed "$1"; then log_skip "font '$1' sudah ada"; return 0; fi
   log_info "Mengunduh font $1…"
   if download_font "$2" "$3"; then log_ok "font $1 terpasang di $(dirname "$3")"
   else log_warn "Gagal mengunduh font $1 — UI akan memakai font cadangan."; fi

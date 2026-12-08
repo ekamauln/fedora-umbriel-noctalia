@@ -32,7 +32,13 @@ _gpu_nvidia() {
   [[ -n "$kver" ]] || die "kernel-core tidak ditemukan."
   log_info "Kernel target (terbaru terpasang): $kver"
 
-  run_visible sudo dnf install -y "kernel-devel-uname-r == $kver" || die "Gagal memasang kernel-devel untuk $kver."
+  # Biasanya sudah ikut terpasang sebagai dependensi akmod-nvidia. Sintaks "provide == versi"
+  # milik dnf4 tidak diterima dnf5, jadi pakai nama paket konkret.
+  if rpm -q --quiet "kernel-devel-$kver"; then
+    log_skip "kernel-devel-$kver sudah terpasang"
+  else
+    run_visible sudo dnf install -y "kernel-devel-$kver" || die "Gagal memasang kernel-devel-$kver."
+  fi
 
   if modinfo -k "$kver" -F version nvidia >/dev/null 2>&1; then
     log_skip "modul nvidia untuk $kver sudah ada"

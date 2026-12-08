@@ -66,7 +66,7 @@ pkg_first_available() {
   local n
   for n in "$@"; do
     if pkg_installed "$n"; then echo "$n"; return 0; fi
-    if dnf repoquery --quiet --available "$n" 2>/dev/null | grep -q .; then echo "$n"; return 0; fi
+    if [[ -n "$(dnf repoquery --quiet --available "$n" 2>/dev/null || true)" ]]; then echo "$n"; return 0; fi
   done
   return 1
 }

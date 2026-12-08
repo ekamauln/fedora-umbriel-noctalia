@@ -97,8 +97,8 @@ verify_all() {
   fi
 
   log_step "Verifikasi — font & shell"
-  if fc-list 2>/dev/null | grep -qi "JetBrains Mono"; then _v_pass "font JetBrains Mono"; else _v_warn "font JetBrains Mono tidak ditemukan"; fi
-  if fc-list 2>/dev/null | grep -qi "Plus Jakarta Sans"; then _v_pass "font Plus Jakarta Sans"; else _v_warn "font Plus Jakarta Sans tidak ditemukan"; fi
+  if font_installed "JetBrains Mono"; then _v_pass "font JetBrains Mono"; else _v_warn "font JetBrains Mono tidak ditemukan"; fi
+  if font_installed "Plus Jakarta Sans"; then _v_pass "font Plus Jakarta Sans"; else _v_warn "font Plus Jakarta Sans tidak ditemukan"; fi
   if [[ "$(getent passwd "${USER:-$(id -un)}" | cut -d: -f7)" == */fish ]]; then _v_pass "login shell = fish"
   else _v_warn "login shell belum fish"; fi
 
@@ -116,7 +116,7 @@ verify_all() {
       else _v_fail "nvidia-smi gagal — modul belum dimuat (belum reboot?) atau build akmod gagal"; fi
       if [[ "$(cat /sys/module/nvidia_drm/parameters/modeset 2>/dev/null)" == Y ]]; then _v_pass "nvidia-drm modeset aktif"
       else _v_warn "nvidia-drm modeset tidak aktif (cek: grep nvidia-drm /proc/cmdline)"; fi
-      if lsmod 2>/dev/null | grep -q '^nouveau'; then _v_warn "nouveau masih termuat — seharusnya di-blacklist"; fi
+      if [[ -d /sys/module/nouveau ]]; then _v_warn "nouveau masih termuat — seharusnya di-blacklist"; fi
       if secure_boot_enabled; then _v_warn "Secure Boot aktif — pastikan modul NVIDIA bertanda tangan (modinfo -F sig_id nvidia)"; fi ;;
     amd|intel)
       if compgen -G "/sys/class/drm/card*/device/driver" >/dev/null; then _v_pass "driver kernel DRM ($GPU_DRIVER) terpasang"; fi ;;
