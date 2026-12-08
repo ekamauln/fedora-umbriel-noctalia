@@ -8,6 +8,8 @@
 #   • Mod+Ctrl+C  (center-visible-columns)→ TIDAK ADA padanan, dikomentari di bawah
 #   • Mod+Ctrl+F  (expand-column-to-available-width) → pendekatan: lebar kolom 100%
 #   • Mod+Period  (expel-window-from-column)         → pendekatan: consume-or-expel-right
+#   • Mod+Y, Mod+Shift+Y, Mod+Alt+1..4 = tambahan baru (ganti layout workspace)
+#   • Mod+Up/Down = pindah workspace (niri: fokus jendela atas/bawah → kini Mod+K/J saja)
 #   • hotkey-overlay-title dibuang; cheatsheet Umbriel (Mod+Shift+Escape) otomatis
 #     mendaftar semua bind.
 # =============================================================================
@@ -66,10 +68,10 @@
 "Mod+Right" = "window-focus-or-output-right"
 "Mod+H"     = "window-focus-left"
 "Mod+L"     = "window-focus-right"
-"Mod+Up"    = "window-focus-up"
 "Mod+K"     = "window-focus-up"
-"Mod+Down"  = "window-focus-down"
 "Mod+J"     = "window-focus-down"
+# Mod+Up / Mod+Down dipakai pindah workspace (lihat bagian Workspace). Di niri-mu keduanya
+# = fokus jendela atas/bawah; fungsi itu tetap ada di Mod+K / Mod+J.
 
 # Geser kolom / jendela
 "Mod+Ctrl+Left"  = "column-move-left"
@@ -154,6 +156,24 @@
 "Mod+Ctrl+9" = "column-move-to-workspace 9"
 
 "Mod+Tab" = { action = "workspace-focus-last", repeat = false }
+
+# Pindah workspace dengan panah (tambahan; tidak ada di niri-mu). Tidak berputar di ujung.
+"Mod+Up"   = { action = "workspace-previous", repeat = false }
+"Mod+Down" = { action = "workspace-next", repeat = false }
+# Alternatif: fokus jendela dulu, pindah workspace hanya di tepi kolom:
+#   "Mod+Up"   = "window-focus-or-workspace-up"
+#   "Mod+Down" = "window-focus-or-workspace-down"
+
+# ─── Mode layout workspace aktif (tambahan Umbriel, tidak ada di niri) ───────
+# Mod+Y   : siklus scrolling → dwindle → master → stacking
+# Mod+Shift+Y : hanya bolak-balik scrolling ⇄ stacking
+# Mod+Alt+1..4 : langsung ke scrolling / dwindle / master / stacking
+"Mod+Y"       = { action = "workspace-set-layout toggle", repeat = false }
+"Mod+Shift+Y" = { action = "workspace-set-layout toggle scrolling stacking", repeat = false }
+"Mod+Alt+1"   = "workspace-set-layout scrolling"
+"Mod+Alt+2"   = "workspace-set-layout dwindle"
+"Mod+Alt+3"   = "workspace-set-layout master"
+"Mod+Alt+4"   = "workspace-set-layout stacking"
 
 # ─── Kontrol layout ──────────────────────────────────────────────────────────
 # niri: expand-column-to-available-width → pendekatan: lebar kolom penuh

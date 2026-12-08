@@ -27,7 +27,8 @@ Pemakaian: ./install.sh [opsi]
   -y, --yes            jangan tanya konfirmasi
   -n, --dry-run        tampilkan apa yang akan dilakukan, tanpa mengubah apa pun
       --with-optional  pasang juga packages/optional.txt (btop, ripgrep, mpv, …)
-      --with-xwayland  aktifkan XWayland (xwayland-satellite); default: Wayland murni
+      --no-xwayland    Wayland murni: matikan XWayland (default: AKTIF — app X11/xcb seperti Navicat & Steam butuh ini)
+      --with-xwayland  (sudah default; dipertahankan untuk kompatibilitas)
       --no-upgrade     lewati 'dnf upgrade' penuh di awal
       --gpu NAMA       auto (default) | amd | intel | nvidia
       --with-steam     pasang Steam (RPM Fusion) + pustaka 32-bit; otomatis mengaktifkan XWayland
@@ -49,6 +50,7 @@ while (( $# )); do
     -n|--dry-run) DRY_RUN=1 ;;
     --with-optional) WITH_OPTIONAL=1 ;;
     --with-xwayland) UMBRIEL_XWAYLAND=true ;;
+    --no-xwayland) UMBRIEL_XWAYLAND=false ;;
     --no-upgrade) NO_UPGRADE=1 ;;
     --gpu) GPU_CHOICE="${2:?--gpu butuh nilai}"; shift ;;
     --with-steam) WITH_STEAM=1 ;;
@@ -66,7 +68,7 @@ done
 _apply_implied_flags() {
   if (( WITH_STEAM )) && [[ "$UMBRIEL_XWAYLAND" != true ]]; then
     UMBRIEL_XWAYLAND=true
-    log_info "--with-steam: XWayland diaktifkan otomatis (Steam butuh X11)."
+    log_warn "--with-steam bertentangan dengan --no-xwayland: XWayland tetap diaktifkan (Steam butuh X11)."
   fi
 }
 

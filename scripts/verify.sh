@@ -122,6 +122,10 @@ verify_all() {
       if compgen -G "/sys/class/drm/card*/device/driver" >/dev/null; then _v_pass "driver kernel DRM ($GPU_DRIVER) terpasang"; fi ;;
     *) _v_warn "GPU tidak dikenali" ;;
   esac
+  if grep -q '^xwayland *= *true' "$cfg/umbriel/config.toml" 2>/dev/null; then
+    if have xwayland-satellite; then _v_pass "XWayland: xwayland-satellite tersedia (app X11/xcb jalan)"
+    else _v_warn "xwayland = true tetapi xwayland-satellite tidak terpasang"; fi
+  fi
   if pkg_installed steam; then
     _v_pass "Steam terpasang"
     if grep -q '^xwayland *= *true' "$cfg/umbriel/config.toml" 2>/dev/null; then _v_pass "XWayland aktif (dibutuhkan Steam)"

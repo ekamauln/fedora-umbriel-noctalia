@@ -22,7 +22,7 @@ Tema **MangaLofi** (calm · warm · lofi) diambil dari `DESIGN.md`: espresso `#1
 ./install.sh --dry-run    # lihat rencana tanpa mengubah apa pun
 ```
 
-Opsi: `--gpu auto|amd|intel|nvidia` · `--with-steam` · `--with-optional` (btop, ripgrep, mpv, …) · `--with-xwayland` · `--no-upgrade` · `--only 3,4` · `--skip 6` · `--allow-secureboot`.
+Opsi: `--gpu auto|amd|intel|nvidia` · `--with-steam` · `--with-optional` (btop, ripgrep, mpv, …) · `--no-xwayland` · `--no-upgrade` · `--only 3,4` · `--skip 6` · `--allow-secureboot`.
 Aman dijalankan ulang (idempoten). Config yang sudah ada dan **berbeda** dibackup ke `~/.local/share/fedora-umbriel/backups/<waktu>/`. Log: `~/.local/state/fedora-umbriel/install.log`.
 
 Setelah itu: reboot → login SDDM → sesi **Umbriel** sudah terpilih.
@@ -45,6 +45,18 @@ configs/   umbriel noctalia sddm kitty fish starship  (+ luciole portal gtk syst
 packages/  fedora-45.txt (seksi; !nama = wajib) · optional.txt
 ```
 
+## Layout per workspace
+
+Default global **scrolling**; workspace posisi 2 memakai **stacking** (`[[workspace]] index = 2` di `config.toml`). Ganti saat jalan lewat aksi `workspace-set-layout`:
+
+| Keybind | Fungsi |
+|---|---|
+| `Mod+Y` | siklus scrolling → dwindle → master → stacking |
+| `Mod+Shift+Y` | bolak-balik scrolling ⇄ stacking |
+| `Mod+Alt+1…4` | langsung ke scrolling / dwindle / master / stacking |
+
+Di stacking semua jendela mengambang; `window-toggle-floating` (`Mod+T`) hanya bekerja di layout tiling. Aksi seperti `Mod+R` (lebar kolom) menyesuaikan diri dengan layout aktif.
+
 ## Dual monitor
 
 ```bash
@@ -65,7 +77,7 @@ Semua bind dari `keybinds.kdl` dipertahankan (chord sama). Sumber: `configs/umbr
 | niri | Umbriel |
 |---|---|
 | `focus-column-or-monitor-left/right` | `window-focus-or-output-left/right` |
-| `focus-column-left/right` · `focus-window-up/down` | `window-focus-left/right` · `window-focus-up/down` |
+| `focus-column-left/right` · `focus-window-up/down` | `window-focus-left/right` · `window-focus-up/down` (panah ↑/↓ kini pindah workspace; fokus atas/bawah di `Mod+K/J`) |
 | `move-column-*` · `move-window-up/down` | `column-move-*` · `window-move-up/down` |
 | `focus-monitor-*` · `move-column-to-monitor-*` | `output-focus-*` · `column-move-to-output-*` |
 | `focus-workspace N` · `move-column-to-workspace N` | `workspace-switch N` · `column-move-to-workspace N` |
@@ -88,11 +100,11 @@ Panel Noctalia (`noctalia msg …`) dan media/brightness tidak berubah.
 
 - **Umbriel & Luciole dari Terra berstatus nightly.** Skema config bisa berubah antar-build; `update.sh` dan `verify.sh` menjalankan `umbriel config validate` untuk mendeteksinya.
 - **Nama paket portal Umbriel** di Terra belum bisa saya pastikan. Modul 03 mencoba `xdg-desktop-portal-umbriel-nightly`, `…-umbriel`, `…-umbriel-git`. Bila tidak ada, screen share portal belum jalan dan `verify.sh` memberi peringatan; cek `dnf search umbriel`.
-- **Wayland murni:** `general.xwayland = false` (tanpa xwayland-satellite). Aplikasi X11-only tidak akan jalan kecuali dipasang dengan `--with-xwayland`.
+- **XWayland aktif secara default** (`general.xwayland = true`, via `xwayland-satellite`): app X11/xcb seperti Navicat AppImage dan Steam butuh ini, dan `QT_QPA_PLATFORM=wayland;xcb` membuat Qt memakai Wayland dulu lalu jatuh ke xcb. Untuk Wayland murni: `./install.sh --no-xwayland`.
 - **Entri sesi SDDM:** dipakai dari paket Umbriel; bila tidak ada, modul 06 membuat `/usr/share/wayland-sessions/umbriel.desktop` (`Exec=start-umbriel`).
 - **Dual-monitor:** `umbriel outputs`, lalu isi `[output.<nama>]` di `~/.config/umbriel/config.toml` (contoh ada di file).
 - **GPU:** `--gpu auto` (default) mendeteksi vendor dari sysfs. AMD/Intel memakai Mesa (tanpa paket tambahan). **NVIDIA** (`--gpu nvidia`, atau terdeteksi otomatis): RPM Fusion → `akmod-nvidia` + `xorg-x11-drv-nvidia-cuda` (hanya `nvidia-smi` & NVENC/NVDEC, **bukan** CUDA toolkit) + `libva-nvidia-driver`; modul dibangun untuk kernel terbaru dan diverifikasi dengan `modinfo` **sebelum** script selesai; kernel args `nvidia-drm.modeset=1` + blacklist nouveau. Bila build gagal, script berhenti dan meminta jangan reboot.
 - **Secure Boot + NVIDIA:** bila Secure Boot aktif, script berhenti di awal (modul tak bertanda tangan = layar hitam). Matikan Secure Boot, atau siapkan kunci MOK (rpmfusion.org/Howto/Secure Boot) lalu pakai `--allow-secureboot`.
-- **Steam (`--with-steam`):** dari RPM Fusion nonfree + pustaka 32-bit. Steam butuh X11, jadi **XWayland otomatis diaktifkan** (mengesampingkan mode Wayland murni).
+- **Steam (`--with-steam`):** dari RPM Fusion nonfree + pustaka 32-bit. Steam butuh X11, jadi XWayland harus aktif (sudah default; `--with-steam` mengesampingkan `--no-xwayland`).
 - **Font** JetBrains Mono & Plus Jakarta Sans: dari dnf bila ada, selain itu diunduh dari repo google/fonts ke `/usr/local/share/fonts` (agar terbaca greeter SDDM).
 - Konfigurasi Noctalia hanya berisi kunci terdokumentasi (`[theme]`, `[wallpaper]`); bar/dock/widget diatur lewat GUI (`Mod+Shift+S`).

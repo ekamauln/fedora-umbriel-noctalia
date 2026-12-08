@@ -13,7 +13,8 @@ files = ["outputs.toml"]
 
 [general]
 autostart = ["noctalia"]
-# Wayland murni: XWayland (xwayland-satellite) mati. Pasang ulang dengan: ./install.sh --with-xwayland
+# XWayland (xwayland-satellite) aktif agar app X11/xcb jalan (Navicat AppImage, Steam, dll.).
+# Wayland murni: ./install.sh --no-xwayland
 xwayland = @XWAYLAND@
 # Cheatsheet keybind: Mod+Shift+Escape (tidak muncul otomatis tiap login)
 show_cheatsheet = false
@@ -45,16 +46,23 @@ size = @CURSOR_SIZE@
 # ── Layout (scrolling = paling dekat dengan niri) ────────────────────────────
 [layout]
 mode = "scrolling"
-gap = 10
+gap = 8
 extent_presets = [0.333, 0.5, 0.667]
 
 [layout.scrolling]
 default_extent_fraction = 0.5
 
+# Layout per workspace. Default global = scrolling. Aturan `index` berlaku untuk workspace
+# yang berada di posisi itu (tidak membuat workspace baru). Mode: scrolling|dwindle|master|stacking
+# Ganti saat jalan: Mod+Y (siklus), Mod+Alt+1..4 (langsung) — lihat keybinds.toml.
+[[workspace]]
+index = 2
+layout.mode = "stacking"
+
 # ── Tampilan: MangaLofi ──────────────────────────────────────────────────────
 [appearance]
 prefer_no_csd = true
-border_width = 2
+border_width = 1
 corner_radius = 14
 
 [appearance.blur]
@@ -94,8 +102,8 @@ background_tint      = "#12111899"
 workspace_background = "#1A172466"
 badge                = "#E28743FF"
 
-# Pojok kiri-atas → overview (sama seperti niri)
+# Pojok kiri-atas → overview (niri: aktif; dimatikan atas pilihan Nuxx)
 [hot_corners.top_left]
-enabled = true
+enabled = false
 delay_ms = 500
 action = "overview-open"

@@ -13,10 +13,10 @@ module_run() {
   fi
 
   if [[ "$UMBRIEL_XWAYLAND" == true ]]; then
-    log_info "XWayland diaktifkan (--with-xwayland): memasang xwayland-satellite"
+    log_info "XWayland aktif (default): memasang xwayland-satellite untuk app X11/xcb"
     pkg_install_section "$PACKAGES_DIR/fedora-45.txt" xwayland
   else
-    log_info "Mode Wayland murni: XWayland dimatikan (general.xwayland = false). Aktifkan dengan --with-xwayland."
+    log_info "Mode Wayland murni (--no-xwayland): app X11/xcb tidak akan jalan."
   fi
 
   ensure_cursor_theme

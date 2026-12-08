@@ -34,7 +34,7 @@ GPU_CHOICE="${GPU_CHOICE:-auto}"      # auto|amd|intel|nvidia
 GPU_DRIVER=""                          # hasil resolve_gpu
 WITH_STEAM="${WITH_STEAM:-0}"
 ALLOW_SECUREBOOT="${ALLOW_SECUREBOOT:-0}"
-UMBRIEL_XWAYLAND="${UMBRIEL_XWAYLAND:-false}"
+UMBRIEL_XWAYLAND="${UMBRIEL_XWAYLAND:-true}"   # default aktif: banyak app (AppImage Qt/xcb, Steam) butuh X11
 CURSOR_THEME="${CURSOR_THEME:-Adwaita}"
 CURSOR_SIZE="${CURSOR_SIZE:-24}"
 
