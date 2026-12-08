@@ -118,3 +118,7 @@ vulkan-loader.i686
 [steam-nvidia]
 xorg-x11-drv-nvidia-libs.i686
 libva-nvidia-driver.i686
+
+[monitors]
+wlr-randr
+wdisplays

@@ -38,7 +38,7 @@ Pemakaian: ./install.sh [opsi]
   -h, --help           bantuan ini
 
 Modul: 01 system · 02 repositories · 03 umbriel · 04 noctalia · 05 portal
-       06 sddm · 07 luciole · 08 terminal · 09 theming · 10 gpu
+       06 sddm · 07 luciole · 08 terminal · 09 theming · 10 gpu · 11 monitors
 Log  : ${LOG_FILE}
 USAGE
 }
@@ -128,7 +128,7 @@ main() {
 
 ${C_BOLD}${C_AMBER}Selesai.${C_RESET} Langkah berikutnya:
   1. Reboot. Layar login SDDM (MangaLofi) muncul; sesi Umbriel sudah terpilih.
-  2. Dual-monitor: jalankan  umbriel outputs  lalu isi [output.<nama>] di ~/.config/umbriel/config.toml
+  2. Dual-monitor: ./monitors.sh list → ./monitors.sh swap  (Umbriel)  &  ./monitors.sh greeter <connector>  (SDDM)
   3. Keybind: Mod+Shift+Escape membuka cheatsheet. Pengaturan Noctalia: Mod+Shift+S
   4. Backup config lama : ${BACKUP_ROOT}
   5. Verifikasi ulang   : ./scripts/verify.sh

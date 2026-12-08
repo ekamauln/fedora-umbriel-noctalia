@@ -7,6 +7,10 @@
 [include]
 files = ["keybinds.toml", "rules.toml"]
 
+# Layout monitor dibuat oleh ./monitors.sh (arrange / swap / save). Tidak error bila belum ada.
+[include.optional]
+files = ["outputs.toml"]
+
 [general]
 autostart = ["noctalia"]
 # Wayland murni: XWayland (xwayland-satellite) mati. Pasang ulang dengan: ./install.sh --with-xwayland
@@ -15,8 +19,10 @@ xwayland = @XWAYLAND@
 show_cheatsheet = false
 
 # ── Monitor ──────────────────────────────────────────────────────────────────
-# Satu monitor jalan otomatis. Untuk dual-monitor jalankan `umbriel outputs`,
-# lalu salin nama connector-nya ke sini, contoh:
+# Tanpa pengaturan, monitor diurutkan otomatis kiri→kanan menurut urutan internal Umbriel
+# (bisa terbalik dari susunan fisik). Cara termudah: ./monitors.sh list  lalu
+#   ./monitors.sh swap            atau   ./monitors.sh arrange <kiri> <kanan>
+# Hasilnya ditulis ke outputs.toml. Manual (jangan duplikat dengan outputs.toml), contoh:
 #
 # [output.DP-1]
 # mode = "2560x1440@144"

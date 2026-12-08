@@ -40,10 +40,23 @@ Setelah itu: reboot → login SDDM → sesi **Umbriel** sudah terpilih.
 install.sh · uninstall.sh · update.sh
 scripts/   common · detect · packages · backup · verify
 modules/   01-system 02-repositories 03-umbriel 04-noctalia 05-portal
-           06-sddm 07-luciole 08-terminal 09-theming 10-gpu
+           06-sddm 07-luciole 08-terminal 09-theming 10-gpu 11-monitors
 configs/   umbriel noctalia sddm kitty fish starship  (+ luciole portal gtk system)
 packages/  fedora-45.txt (seksi; !nama = wajib) · optional.txt
 ```
+
+## Dual monitor
+
+```bash
+./monitors.sh list                 # di dalam sesi Umbriel: nama, mode, posisi, urutan kiri→kanan
+./monitors.sh swap                 # balik kiri↔kanan   (atau: arrange DP-1 HDMI-A-1 = kiri→kanan)
+./monitors.sh save                 # simpan layout yang sedang tampil (mis. hasil menyeret di wdisplays)
+./monitors.sh greeter DP-1         # layar login SDDM hanya di DP-1
+./monitors.sh greeter-reset        # kembalikan layar login ke bawaan
+```
+- **Umbriel:** tanpa pengaturan, monitor diurutkan otomatis kiri→kanan menurut urutan internal (bisa terbalik dari susunan fisik). Helper menulis `~/.config/umbriel/outputs.toml` (di-include dari `config.toml`), memvalidasi dengan `umbriel config validate`, lalu reload otomatis; bila ditolak, file lama dikembalikan.
+- **SDDM:** greeter berjalan di Weston, yang tidak punya pengaturan posisi monitor. Solusinya layar login ditampilkan di **satu monitor pilihan**, yang lain dimatikan di greeter lewat `/etc/sddm/weston.ini` (`mode=off`). Berlaku di boot berikutnya.
+- Alternatif GUI: `wdisplays` (seret & atur, live) lalu `./monitors.sh save` agar permanen; plugin komunitas Noctalia *umbriel-monitor-control* juga menulis ke config Umbriel.
 
 ## Keybind niri → Umbriel
 
