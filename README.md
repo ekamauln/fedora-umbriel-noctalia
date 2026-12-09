@@ -57,6 +57,20 @@ Default global **scrolling**; workspace posisi 2 memakai **stacking** (`[[worksp
 
 Di stacking semua jendela mengambang; `window-toggle-floating` (`Mod+T`) hanya bekerja di layout tiling. Aksi seperti `Mod+R` (lebar kolom) menyesuaikan diri dengan layout aktif.
 
+## Tema SDDM tambahan (qylock)
+
+```bash
+./sddm-theme.sh list                      # daftar tema qylock (hanya metadata yang diunduh)
+./sddm-theme.sh install R1999_1           # pasang & aktifkan   (opsi: --cursor-patch, --no-deps, --no-activate)
+./sddm-theme.sh test R1999_1              # coba di jendela biasa dulu, lihat error QML di terminal
+./sddm-theme.sh codecs                    # kodek H.264 (RPM Fusion) untuk tema berlatar video
+./sddm-theme.sh reset                     # kembali ke MangaLofi (hapus 30-theme.conf)
+```
+Tema disalin ke `/usr/share/sddm/themes/qylock-<nama>` dan diaktifkan lewat `/etc/sddm.conf.d/30-theme.conf`. `sddm.sh` milik qylock **tidak** dipakai (ditulis untuk Arch, mengedit `/etc/sddm.conf`).
+- 24 dari 42 tema berlatar video H.264 (`avc1`); `ffmpeg-free` Fedora diduga tidak membawa H.264 → jalankan `codecs`. Tema tanpa video: clockwork, field, girl-coffee, girl-pillow, man-bicycle, material-you(-dark), minecraft, nier-automata, ninesols, ninja_gaiden, nothing, osu, osumania, skyrim, terraria, windows_7, women-umbrella.
+- Pointer di greeter Weston bisa tak terlihat; bila terjadi, pasang ulang dengan `--cursor-patch`.
+- Bila modul `SddmComponents` tidak ada di sistem, import yang hanya dipakai `TextConstants` (tak terpakai) dibuang otomatis.
+
 ## Dual monitor
 
 ```bash

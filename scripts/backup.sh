@@ -110,3 +110,12 @@ restore_all() {
   done < <(tac "$MANIFEST")
   mv -f "$MANIFEST" "$MANIFEST.removed-$(date +%s)"
 }
+
+# deploy_tree_raw <srcdir> <dstdir> [mode=644] [scope=user|root] — salin apa adanya (tema berisi video/font)
+deploy_tree_raw() {
+  local srcdir="$1" dstdir="$2" mode="${3:-644}" scope="${4:-user}" f rel
+  while IFS= read -r -d '' f; do
+    rel="${f#"$srcdir"/}"
+    deploy_raw "$f" "$dstdir/$rel" "$mode" "$scope"
+  done < <(find "$srcdir" -type f -print0 | sort -z)
+}
